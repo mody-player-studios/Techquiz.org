@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TechQuiz: 1.200 questões de tecnologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f0ff;--grid:#c9d7ff;--card:#fff;--text:#0b1646;--muted:#55609a;--line:#c5d1f5;--accent:#2540ff;--on:#fff;--hi:#ffb703;--ok:#0f8a4b;--bad:#d4281f;--sh:#0b1646;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1233;--grid:#16225a;--card:#111d4d;--text:#e9eeff;--muted:#9aa6dd;--line:#27367a;--accent:#8fa0ff;--on:#0a1233;--hi:#ffc233;--ok:#41d38a;--bad:#ff7a70;--sh:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1233;--grid:#16225a;--card:#111d4d;--text:#e9eeff;--muted:#9aa6dd;--line:#27367a;--accent:#8fa0ff;--on:#0a1233;--hi:#ffc233;--ok:#41d38a;--bad:#ff7a70;--sh:#000;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;color:var(--text);font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.45;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:32px 32px}}
+.wrap{max-width:680px;margin:0 auto;padding:18px 18px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.brand{font-weight:700;font-size:1.3rem;letter-spacing:-.02em}
+.brand::after{content:"_";color:var(--hi);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hr{display:flex;align-items:center;gap:8px}
+#who{display:flex;align-items:center;gap:8px;font-weight:500}
+.icon{border:2px solid var(--text);background:var(--card);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;transition:transform .15s}
+.icon:hover{transform:translateY(-2px)}
+.screen{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:2px solid var(--text);border-radius:12px;padding:24px;box-shadow:5px 5px 0 var(--sh)}
+h1,h2{margin:0 0 8px;letter-spacing:-.02em;line-height:1.2}
+h1{font-size:1.9rem}h2{font-size:1.35rem}
+.muted{color:var(--muted);margin:0 0 16px}
+.sm{font-size:.85rem;margin:8px 0 0}
+label{display:block;font-size:.9rem;font-weight:500;margin:14px 0 0}
+input{width:100%;margin-top:6px;padding:12px 14px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--text);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn{width:100%;margin-top:20px;padding:14px;border:2px solid var(--text);border-radius:10px;font:inherit;font-weight:700;font-size:1rem;color:var(--on);background:var(--accent);cursor:pointer;box-shadow:0 4px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--sh)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.btn.alt{background:var(--card);color:var(--text);margin-top:12px}
+.tabs{display:flex;border:2px solid var(--text);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.tabs button{flex:1;border:0;background:var(--card);color:var(--muted);padding:10px;font:inherit;font-weight:500;cursor:pointer;transition:background .25s,color .25s}
+.tabs button.on{background:var(--text);color:var(--card)}
+.err{min-height:1.3em;color:var(--bad);font-size:.9rem;margin-top:10px;font-weight:500}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 16px}
+.stat{border:2px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.6rem;line-height:1.1}.stat small{color:var(--muted)}
+.bar{height:10px;border:2px solid var(--text);border-radius:99px;overflow:hidden;background:var(--bg)}
+.bar i{display:block;height:100%;width:0;background:var(--hi);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--text);padding:7px 12px;border-radius:99px;font:inherit;font-size:.85rem;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--text);color:var(--on)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:500}
+.pill{border:2px solid var(--line);padding:2px 10px;border-radius:99px;font-size:.8rem;color:var(--muted)}
+.timer{height:8px;border:2px solid var(--text);border-radius:99px;overflow:hidden;margin-bottom:20px;background:var(--bg)}
+.timer i{display:block;height:100%;width:100%;background:var(--hi)}
+.q h2{font-size:1.3rem}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);font:inherit;cursor:pointer;animation:rise .45s both;transition:transform .15s,border-color .2s,background .2s,opacity .3s}
+.opt b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-size:.85rem}
+.opt:not(:disabled):hover{transform:translateX(6px);border-color:var(--accent)}
+.opt.ok{background:color-mix(in srgb,var(--ok) 20%,var(--bg));border-color:var(--ok);animation:pulse .5s}
+.opt.bad{background:color-mix(in srgb,var(--bad) 18%,var(--bg));border-color:var(--bad);animation:shake .45s}
+.opt.dim{opacity:.45}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.fb{margin-top:18px;font-weight:700;animation:rise .35s both}.fb.good{color:var(--ok)}.fb.miss{color:var(--bad)}
+.center{text-align:center}
+.score{font-size:5rem;font-weight:700;line-height:1;margin:6px 0 10px}
+.score span{color:var(--accent)}
+.confetti{position:fixed;top:-16px;width:9px;height:14px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){body,.brand::after,.confetti{animation:none}.screen,.opt,.fb{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">TechQuiz</div>
+    <div class="hr">
+      <span id="who" hidden><span id="nm"></span><button class="icon" id="out">Sair</button></span>
+      <button class="icon" id="th" aria-label="Alternar tema claro e escuro">◐</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<script>
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=mulberry32(2026);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PR=s=>s.split(';').map(x=>x.split('|'));
+const mk=(t,r,w,c)=>{const o=[r];for(const x of w){if(!o.includes(x))o.push(x);if(o.length>3)break}shuffle(o);return{t,o,a:o.indexOf(r),c}};
+const near=n=>shuffle([n+1,n-1,n+2,n-2,n+3,n-3,n+4,n+8,n-8,n*2].filter(v=>v>0&&v!==n));
+const f=n=>n.toLocaleString('pt-BR');
+
+const SETS=[
+['Siglas',`HTML|HyperText Markup Language;CSS|Cascading Style Sheets;HTTP|HyperText Transfer Protocol;HTTPS|HTTP Secure;URL|Uniform Resource Locator;DNS|Domain Name System;IP|Internet Protocol;TCP|Transmission Control Protocol;UDP|User Datagram Protocol;FTP|File Transfer Protocol;SSH|Secure Shell;SMTP|Simple Mail Transfer Protocol;DHCP|Dynamic Host Configuration Protocol;VPN|Virtual Private Network;LAN|Local Area Network;WAN|Wide Area Network;SQL|Structured Query Language;API|Application Programming Interface;JSON|JavaScript Object Notation;XML|eXtensible Markup Language;CPU|Central Processing Unit;GPU|Graphics Processing Unit;RAM|Random Access Memory;ROM|Read-Only Memory;SSD|Solid State Drive;HDD|Hard Disk Drive;USB|Universal Serial Bus;BIOS|Basic Input/Output System;OS|Operating System;IDE|Integrated Development Environment;SDK|Software Development Kit;CRUD|Create, Read, Update, Delete;REST|Representational State Transfer;MVC|Model-View-Controller;OOP|Object-Oriented Programming;AI|Artificial Intelligence;IoT|Internet of Things;SaaS|Software as a Service;CDN|Content Delivery Network;SSL|Secure Sockets Layer;TLS|Transport Layer Security;NAT|Network Address Translation;MAC|Media Access Control;PDF|Portable Document Format;PNG|Portable Network Graphics;JPEG|Joint Photographic Experts Group;GIF|Graphics Interchange Format;ASCII|American Standard Code for Information Interchange;DOM|Document Object Model;SEO|Search Engine Optimization;UI|User Interface;UX|User Experience;CLI|Command Line Interface;GUI|Graphical User Interface;RGB|Red, Green, Blue;PWA|Progressive Web App;WASM|WebAssembly;LLM|Large Language Model;RAID|Redundant Array of Independent Disks;VM|Virtual Machine;CI|Continuous Integration;ORM|Object-Relational Mapping;JWT|JSON Web Token;XSS|Cross-Site Scripting;DDoS|Distributed Denial of Service;2FA|Two-Factor Authentication;ISP|Internet Service Provider;NFC|Near Field Communication;GPS|Global Positioning System;PHP|PHP: Hypertext Preprocessor;AJAX|Asynchronous JavaScript and XML`,
+ k=>`O que significa a sigla ${k}?`,v=>`Qual sigla corresponde a “${v}”?`],
+['Redes',`HTTP|80;HTTPS|443;FTP|21;SSH|22;Telnet|23;SMTP|25;DNS|53;DHCP|67;NTP|123;POP3|110;IMAP|143;SNMP|161;LDAP|389;SMB|445;RDP|3389;MySQL|3306;PostgreSQL|5432;Redis|6379;MongoDB|27017`,
+ k=>`Qual é a porta padrão de ${k}?`,v=>`Qual serviço usa por padrão a porta ${v}?`],
+['Criadores',`JavaScript|Brendan Eich;Python|Guido van Rossum;Linux|Linus Torvalds;Git|Linus Torvalds;Java|James Gosling;C|Dennis Ritchie;C++|Bjarne Stroustrup;PHP|Rasmus Lerdorf;Ruby|Yukihiro Matsumoto;World Wide Web|Tim Berners-Lee;Facebook|Mark Zuckerberg;Pascal|Niklaus Wirth;Bitcoin|Satoshi Nakamoto;Rust|Graydon Hoare;Kotlin|JetBrains;Swift|Apple;Go|Google;TypeScript|Microsoft;C#|Microsoft;Android|Google;React|Meta;Wikipedia|Jimmy Wales e Larry Sanger;Perl|Larry Wall`,
+ k=>`Quem criou “${k}”?`,v=>`Qual destas tecnologias foi criada por ${v}?`],
+['Arquivos',`.html|página web;.css|folha de estilos;.js|script JavaScript;.py|script Python;.java|código-fonte Java;.php|script PHP;.sql|script SQL;.json|dados em JSON;.xml|dados em XML;.csv|tabela em texto separada por vírgulas;.zip|arquivo compactado;.exe|programa executável do Windows;.pdf|documento PDF;.mp3|áudio MP3;.mp4|vídeo MP4;.png|imagem PNG;.jpg|imagem JPEG;.svg|imagem vetorial;.md|texto em Markdown;.sh|script de shell;.cpp|código-fonte C++;.txt|texto simples;.apk|aplicativo Android;.iso|imagem de disco;.docx|documento do Word;.xlsx|planilha do Excel;.pptx|apresentação do PowerPoint`,
+ k=>`Que tipo de arquivo usa a extensão ${k}?`,v=>`Qual extensão é usada por: ${v}?`],
+['Comandos',`ls|lista arquivos e pastas;cd|muda de diretório;pwd|mostra o diretório atual;mkdir|cria uma pasta;rm|remove arquivos;cp|copia arquivos;mv|move ou renomeia arquivos;cat|exibe o conteúdo de um arquivo;grep|busca texto em arquivos;chmod|altera permissões de arquivos;sudo|executa um comando como superusuário;ping|testa a conectividade de rede;ps|lista os processos em execução;kill|encerra um processo;touch|cria um arquivo vazio;man|abre o manual de um comando;git init|inicia um repositório;git clone|copia um repositório remoto;git add|prepara alterações para o commit;git commit|registra alterações no histórico;git push|envia commits ao repositório remoto;git pull|baixa e mescla alterações do remoto;git branch|gerencia ramificações;git merge|une ramificações;git status|mostra o estado dos arquivos;git log|exibe o histórico de commits;SELECT|consulta dados de uma tabela;INSERT|adiciona registros;UPDATE|modifica registros existentes;DELETE|remove registros;CREATE TABLE|cria uma tabela;DROP TABLE|apaga uma tabela;JOIN|combina linhas de tabelas relacionadas;WHERE|filtra linhas por condição;ORDER BY|ordena os resultados;GROUP BY|agrupa linhas com valores iguais`,
+ k=>`O que faz o comando ${k}?`,v=>`Qual comando ${v}?`],
+['Conceitos',`Algoritmo|sequência finita de passos para resolver um problema;Variável|espaço nomeado na memória que guarda um valor;Função|bloco de código reutilizável;Loop|estrutura que repete instruções;Array|coleção ordenada de elementos;Bug|erro no código de um programa;Debug|processo de encontrar e corrigir erros;Compilador|programa que traduz o código-fonte em código de máquina;Interpretador|programa que executa o código linha a linha;Framework|estrutura pronta para desenvolver aplicações;Biblioteca|conjunto de funções reutilizáveis;Firewall|barreira que filtra o tráfego de rede;Criptografia|técnica que embaralha dados para protegê-los;Phishing|golpe que imita sites ou mensagens legítimos;Malware|software criado para causar danos;Ransomware|malware que sequestra dados e exige resgate;Backup|cópia de segurança dos dados;Cache|memória rápida que guarda dados acessados com frequência;Largura de banda|capacidade de transferência de dados de uma rede;Latência|atraso na comunicação entre origem e destino;Servidor|computador que fornece serviços a clientes;Computação em nuvem|uso de recursos de computação pela internet;Open source|software com código-fonte aberto;Recursão|função que chama a si mesma;Hash|valor de tamanho fixo gerado a partir de dados;Blockchain|cadeia de blocos encadeados e imutáveis;Machine learning|sistemas que aprendem padrões a partir de dados;Pixel|menor elemento de uma imagem digital;Byte|conjunto de 8 bits;Bit|menor unidade de informação digital;Kernel|núcleo do sistema operacional;Thread|linha de execução dentro de um processo;Commit|registro de um conjunto de alterações no Git;Repositório|local que armazena o código e seu histórico;Deploy|publicação de uma aplicação em produção;Docker|plataforma para criar e executar contêineres;Contêiner|ambiente isolado que empacota o app e suas dependências;Banco de dados|coleção organizada de dados;Chave primária|campo que identifica de forma única cada registro;Cookie|pequeno dado guardado pelo navegador;Design responsivo|layout que se adapta a diferentes telas;Pseudocódigo|descrição de um algoritmo em linguagem informal;Domínio|nome legível que aponta para um endereço IP;Roteador|dispositivo que encaminha pacotes entre redes;Switch|dispositivo que conecta aparelhos dentro de uma rede local;Proxy|intermediário entre cliente e servidor;Sandbox|ambiente isolado para testes seguros`,
+ k=>`O que significa “${k}” em tecnologia?`,v=>`Qual termo corresponde a “${v}”?`]
+];
+
+function build(){
+  const T=[],X=[];
+  for(const [c,s,fq,rq] of SETS){
+    const p=PR(s),vals=p.map(x=>x[1]),keys=p.map(x=>x[0]);
+    p.forEach(([k,v])=>{
+      T.push(mk(fq(k),v,shuffle(vals.filter(x=>x!==v)),c));
+      if(vals.filter(x=>x===v).length===1)T.push(mk(rq(v),k,shuffle(keys.filter(x=>x!==k)),c));
+    });
+  }
+  const B='Binário e hex',Y='Bits e bytes',hx=n=>n.toString(16).toUpperCase();
+  for(let n=10;n<160;n++)X.push(mk(`Quanto vale o binário ${n.toString(2)} em decimal?`,''+n,near(n).map(String),B));
+  for(let n=20;n<170;n++)X.push(mk(`Qual é o binário do decimal ${n}?`,n.toString(2),near(n).map(v=>v.toString(2)),B));
+  for(let n=17;n<117;n++)X.push(mk(`Quanto vale 0x${hx(n)} em decimal?`,''+n,near(n).map(String),B));
+  for(let n=30;n<130;n++)X.push(mk(`Como se escreve o decimal ${n} em hexadecimal?`,hx(n),near(n).map(hx),B));
+  for(let n=3;n<43;n++)X.push(mk(`Quantos bits há em ${n} bytes?`,''+8*n,[8*n+8,8*n-8,4*n,16*n,10*n].map(String),Y));
+  for(let b=1;b<=30;b++)X.push(mk(`Quantos valores diferentes cabem em ${b} bit${b>1?'s':''}?`,f(2**b),[2**(b+1),2**b-1,2**b+1,2**(b+2)].map(f),Y));
+  for(let n=2;n<52;n++)X.push(mk(`Quantos bytes há em ${n} KiB (1 KiB = 1.024 bytes)?`,f(n*1024),[n*1000,(n+1)*1024,(n-1)*1024,n*8192].map(f),Y));
+  for(let p=8;p<31;p++)X.push(mk(`Quantos endereços IP, no total, tem uma rede /${p}?`,f(2**(32-p)),[2**(32-p)-2,2**(33-p),2**(31-p),2**(32-p)+2].map(f),'Redes'));
+  for(const [op,g] of [['AND',(a,b)=>a&b],['OR',(a,b)=>a|b],['XOR',(a,b)=>a^b]])
+    for(let i=0;i<70;i++){const a=5+Math.floor(rnd()*59),b=5+Math.floor(rnd()*59),r=g(a,b);
+      X.push(mk(`Qual é o resultado de ${a} ${op} ${b} (bit a bit, em decimal)?`,''+r,[a&b,a|b,a^b,a+b,r+1,r+2].filter(v=>v>=0).map(String),'Bit a bit'))}
+  const seen=new Set(),uniq=a=>a.filter(q=>!seen.has(q.t)&&seen.add(q.t));
+  const t=uniq(T),p=uniq(shuffle(X));
+  const all=t.concat(p.slice(0,1200-t.length));
+  all.forEach((q,i)=>q.id=i);
+  return all;
+}
+const QUESTIONS=build();
+
+function app(){
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let db={users:{},session:null},sel='Todas';
+  try{const v=localStorage.getItem('tq1');if(v)db=JSON.parse(v)}catch(e){}
+  const save=()=>{try{localStorage.setItem('tq1',JSON.stringify(db))}catch(e){}};
+  const me=()=>db.users[db.session];
+  const view=h=>{const v=$('#view');v.className='';v.innerHTML=h;void v.offsetWidth;v.className='screen'};
+  const head=()=>{const u=me();$('#who').hidden=!u;if(u)$('#nm').textContent=u.name};
+  const hash=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s)))}};
+
+  function authView(m='in'){
+    head();
+    view(`<div class="card" id="ac">
+      <div class="tabs"><button data-m="in" class="${m==='in'?'on':''}">Entrar</button><button data-m="up" class="${m==='up'?'on':''}">Criar conta</button></div>
+      <h2>${m==='in'?'Entre para jogar':'Crie sua conta'}</h2>
+      <p class="muted">As ${f(QUESTIONS.length)} questões só ficam disponíveis depois do login.</p>
+      <label for="u">Usuário</label><input id="u" maxlength="20" autocomplete="username">
+      <label for="p">Senha</label><input id="p" type="password" autocomplete="${m==='in'?'current-password':'new-password'}">
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" id="go">${m==='in'?'Entrar':'Criar conta e entrar'}</button>
+    </div>`);
+    document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>authView(b.dataset.m));
+    const go=async()=>{
+      const name=$('#u').value.trim(),pw=$('#p').value,key=name.toLowerCase();
+      const fail=t=>{$('#err').textContent=t;const c=$('#ac');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')};
+      if(m==='up'){
+        if(name.length<3)return fail('O usuário precisa ter pelo menos 3 caracteres.');
+        if(pw.length<4)return fail('A senha precisa ter pelo menos 4 caracteres.');
+        if(db.users[key])return fail('Esse usuário já existe. Escolha outro nome ou entre na sua conta.');
+        const salt=Math.random().toString(36).slice(2);
+        db.users[key]={name,salt,hash:await hash(salt+pw),best:0,right:0,rounds:0,seen:[]};
+      }else{
+        const u=db.users[key];
+        if(!u||u.hash!==await hash(u.salt+pw))return fail('Usuário ou senha incorretos.');
+      }
+      db.session=key;save();homeView();
+    };
+    $('#go').onclick=go;
+    ['u','p'].forEach(id=>$('#'+id).onkeydown=e=>{if(e.key==='Enter')go()});
+    $('#u').focus();
+  }
+
+  function homeView(){
+    const u=me();if(!u)return authView();
+    head();
+    const cats=[...new Set(QUESTIONS.map(q=>q.c))],cnt=c=>c==='Todas'?QUESTIONS.length:QUESTIONS.filter(q=>q.c===c).length;
+    const pct=u.seen.length/QUESTIONS.length*100;
+    view(`<div class="card"><h1>Olá, ${esc(u.name)}</h1>
+      <p class="muted">Cada rodada sorteia 10 questões que você ainda não viu.</p>
+      <div class="stats"><div class="stat"><b>${u.right}</b><small>acertos</small></div><div class="stat"><b>${u.rounds||0}</b><small>rodadas</small></div><div class="stat"><b>${u.best}/10</b><small>melhor rodada</small></div></div>
+      <div class="bar"><i id="pg"></i></div>
+      <p class="muted sm">${f(u.seen.length)} de ${f(QUESTIONS.length)} questões vistas</p>
+      <label>Categoria</label>
+      <div class="chips">${['Todas',...cats].map(c=>`<button class="chip${c===sel?' on':''}" data-c="${c}">${c} (${f(cnt(c))})</button>`).join('')}</div>
+      <button class="btn" id="st">Começar rodada</button></div>`);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=$('#pg');if(p)p.style.width=pct+'%'}));
+    document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sel=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))});
+    $('#st').onclick=start;
+  }
+
+  function start(){
+    const u=me();if(!u)return authView();
+    const pool=QUESTIONS.filter(q=>sel==='Todas'||q.c===sel),seen=new Set(u.seen);
+    let fresh=pool.filter(q=>!seen.has(q.id));
+    if(fresh.length<10){const ids=new Set(pool.map(q=>q.id));u.seen=u.seen.filter(i=>!ids.has(i));fresh=pool}
+    const a=fresh.slice();
+    for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+    quiz(a.slice(0,10));
+  }
+
+  function quiz(round){
+    const u=me(),T=20;let i=0,score=0,tm;
+    function render(){
+      const q=round[i];
+      view(`<div class="top"><span>Questão ${i+1} de ${round.length}</span><span class="pill">${q.c}</span><span>Acertos: ${score}</span></div>
+        <div class="card q"><div class="timer"><i id="tb"></i></div>
+        <h2>${esc(q.t)}</h2>
+        <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}" style="animation-delay:${k*70}ms"><b>${'ABCD'[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+        <div id="fb"></div></div>`);
+      const tb=$('#tb');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{tb.style.transition=`width ${T}s linear`;tb.style.width='0%'}));
+      tm=setTimeout(()=>answer(-1),T*1000);
+      document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+    }
+    function answer(k){
+      clearTimeout(tm);
+      const tb=$('#tb'),w=getComputedStyle(tb).width;tb.style.transition='none';tb.style.width=w;
+      const q=round[i],ok=k===q.a;
+      document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.add(j===q.a?'ok':j===k?'bad':'dim')});
+      if(ok){score++;u.right++}
+      if(!u.seen.includes(q.id))u.seen.push(q.id);
+      save();
+      $('#fb').innerHTML=`<div class="fb ${ok?'good':'miss'}">${k<0?'Tempo esgotado. A resposta certa está destacada.':ok?'Correto!':'Resposta errada. A certa está destacada.'}</div>
+        <button class="btn" id="nx">${i+1<round.length?'Próxima questão':'Ver resultado'}</button>`;
+      $('#nx').onclick=()=>{i++;i<round.length?render():finish()};
+    }
+    function finish(){
+      const rec=score>u.best;
+      u.best=Math.max(u.best,score);u.rounds=(u.rounds||0)+1;save();
+      const msg=score>=9?'Nível expert.':score>=7?'Mandou bem.':score>=5?'Bom resultado.':'Vale mais uma rodada.';
+      view(`<div class="card center"><p class="muted">Resultado da rodada</p>
+        <div class="score"><span id="sc">0</span>/${round.length}</div>
+        <h2>${msg}</h2>
+        <p class="muted">${Math.round(score/round.length*100)}% de acerto${rec?'. Novo recorde pessoal!':''}</p>
+        <button class="btn" id="again">Jogar de novo</button>
+        <button class="btn alt" id="home">Voltar ao início</button></div>`);
+      if(score){let n=0;const el=$('#sc'),iv=setInterval(()=>{el.textContent=++n;if(n>=score)clearInterval(iv)},700/score)}
+      if(score>=7){
+        const cs=['--hi','--accent','--ok','--bad'];
+        for(let c=0;c<40;c++){const d=document.createElement('span');d.className='confetti';
+          d.style.cssText=`left:${Math.random()*100}%;background:var(${cs[c%4]});animation-duration:${2.2+Math.random()*1.8}s;animation-delay:${Math.random()*.8}s`;
+          document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}
+      }
+      $('#again').onclick=start;$('#home').onclick=homeView;
+    }
+    render();
+  }
+
+  $('#out').onclick=()=>{db.session=null;save();authView()};
+  $('#th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+  me()?homeView():authView();
+}
+if(typeof document!=='undefined')app();
+</script>
+</body>
+</html>
